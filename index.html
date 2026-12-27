@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Duc Nguyen Van | Hardware Engineer</title>
+  <meta name="description" content="Portfolio of Duc Nguyen Van, a hardware engineer working in power electronics, FPGA and embedded control, and automotive systems.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="bar">
+    <a class="name" href="#top">Duc Nguyen Van</a>
+    <nav aria-label="Main">
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="intro">
+      <div>
+        <h1>Hardware engineer in power electronics and embedded control</h1>
+        <p>For my engineering thesis at Hanoi University of Science and Technology, I designed and built a SiC inverter whose gate driver cut turn-off voltage overshoot by 55% in a 100 V, 10 A test. I also spent eight months on body systems at VinFast.</p>
+        <p>I am looking for a hardware or embedded engineer role involving circuit design, firmware and system validation.</p>
+        <p class="actions">
+          <a class="button" href="#contact">Contact me</a>
+          <!-- When assets/cv.pdf exists, remove the comment marks around the next line. -->
+          <!-- <a href="assets/cv.pdf">Download CV</a> -->
+          <a href="https://www.linkedin.com/in/ducnguyen186/">LinkedIn</a>
+          <a href="https://github.com/duc1806">GitHub</a>
+        </p>
+      </div>
+
+      <figure>
+        <img src="assets/bench.jpg" width="1110" height="490" alt="Lab bench with the green inverter board wired to a DC-link capacitor board, inductors and three large load resistors">
+        <figcaption>My thesis test bench: inverter board with six gate-drive channels (3), DC-link capacitors (4), and the inductors and resistors used as the load (6, 7).</figcaption>
+      </figure>    </section>
+
+    <section id="projects">
+      <h2>Projects</h2>
+
+      <article>
+        <h3>Active gate driver for a three-phase SiC MOSFET inverter</h3>
+        <p class="tools">Engineering thesis, December 2026</p>
+        <p>SiC MOSFETs switch fast, which causes voltage overshoot. A larger gate resistor reduces it but slows every part of the switching. This driver changes the gate resistance during the transition, so it is large only when the overshoot forms.</p>
+
+        <div class="pair">
+          <figure>
+            <img src="assets/turnoff-conventional.png" width="1340" height="846" loading="lazy" alt="Oscilloscope capture: drain-source voltage peaks at 189 V, then rings strongly">
+            <figcaption>Fixed 32.2 &Omega; gate resistor: peak 189 V</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/turnoff-active.png" width="1340" height="846" loading="lazy" alt="Oscilloscope capture: drain-source voltage peaks at 140 V">
+            <figcaption>Active gate driver: peak 140 V</figcaption>
+          </figure>
+        </div>
+
+        <div class="scroll">
+          <table>
+            <caption>Measured turn-off, double-pulse test at 100 V, 10 A</caption>
+            <thead><tr><th scope="col">Gate drive</th><th scope="col">Overshoot</th><th scope="col">Turn-off delay</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Fixed 32.2 &Omega;</th><td>88 V</td><td>84 ns</td></tr>
+              <tr><th scope="row">Fixed 69 &Omega;</th><td>40 V</td><td>271 ns</td></tr>
+              <tr class="best"><th scope="row">Active, 32.2 then 101 &Omega;</th><td>40 V</td><td>82 ns</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <ul>
+          <li><strong>Modelling:</strong> modelled each switching stage in MATLAB, used the model to choose gate resistances, and checked them in LTspice at 800 V, 20 A.</li>
+          <li><strong>Hardware:</strong> designed the schematic and two-layer PCB in Altium, with six isolated gate-drive channels, each with four switchable resistor branches, and six 1200 V SiC MOSFETs.</li>
+          <li><strong>FPGA:</strong> wrote the VHDL on a Cyclone IV for 20 kHz three-phase SPWM, 2 &micro;s dead time, soft start and gate-resistance timing in 10 ns steps.</li>
+          <li><strong>Inverter test:</strong> ran all three phases at 100 V into an RL load without shoot-through. Peak voltage fell only about 3% here, because the timing did not yet cover reverse recovery or coupling between phases. That is the next thing to solve.</li>
+        </ul>
+        <p class="tools">MATLAB, LTspice, Altium Designer, VHDL, Quartus Prime. My own design, done as a member of the EMC research group.</p>
+      </article>
+      <article>
+        <h3>Field-oriented control of an induction motor</h3>
+        <p>Implemented field-oriented control for an induction motor on an STM32 microcontroller.</p>
+        <p class="tools">STM32</p>
+      </article>
+    </section>
+
+    <section id="experience">
+      <h2>Experience</h2>
+
+      <article>
+        <h3>Body System Engineer, VinFast</h3>
+        <p class="tools">February 2026 to September 2026, Hanoi</p>
+        <ul>
+          <li>Developed body functions (power seats, wiper and washer, steering wheel adjustment, power windows) and the 12 V power system for new vehicle programs, following the V-model.</li>
+          <li>Defined system requirements from feature lists, the E/E architecture and communication protocols, including how ECUs interact and control actuators.</li>
+          <li>Worked with the network team on ECU communication databases, signal definitions and communication parameters.</li>
+          <li>Wrote and ran feature test cases, and analyzed CAN logs in CANoe and TSMaster to troubleshoot issues.</li>
+        </ul>
+      </article>
+
+      <article>
+        <h3>Research Engineer, Hanoi University of Science and Technology</h3>
+        <p class="tools">September 2024 to present, Hanoi</p>
+        <p>Design, FPGA control and testing of a three-phase SiC inverter with active gate driving. See the <a href="#projects">thesis project</a>.</p>
+      </article>
+    </section>
+
+    <section id="skills">
+      <h2>Skills</h2>
+      <dl>
+        <dt>Hardware design</dt><dd>Schematic and PCB design in Altium, LTspice simulation, prototype assembly, soldering and debugging</dd>
+        <dt>Power electronics</dt><dd>Three-phase inverters, SiC MOSFETs, gate driver design, double-pulse testing, SPWM</dd>
+        <dt>Embedded control</dt><dd>VHDL on Intel FPGAs (Quartus Prime), STM32, field-oriented control, MATLAB</dd>
+        <dt>Automotive</dt><dd>CAN, LIN, Automotive Ethernet, CANoe, TSMaster, AUTOSAR, ISO 26262</dd>
+        <dt>Languages</dt><dd>Vietnamese (native), English (professional working, TOEIC Listening and Reading 835, Aptis ESOL)</dd>
+      </dl>
+    </section>
+
+    <section id="education">
+      <h2>Education</h2>
+      <dl>
+        <dt>July 2025 to January 2027 (expected)</dt><dd>Specialized Engineer, Control and Automation Engineering, Hanoi University of Science and Technology</dd>
+        <dt>September 2021 to July 2025</dt><dd>Bachelor's degree, Automation Engineering, Hanoi University of Science and Technology</dd>
+      </dl>
+    </section>
+
+    <section id="contact">
+      <h2>Contact</h2>
+      <p>Email me at <a href="mailto:ducmit1806@gmail.com">ducmit1806@gmail.com</a> or connect on <a href="https://www.linkedin.com/in/ducnguyen186/">LinkedIn</a>.</p>
+    </section>
+  </main>
+
+  <footer>© 2026 Duc Nguyen Van</footer>
+</body>
+</html>
