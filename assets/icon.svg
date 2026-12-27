@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <title>MOSFET symbol with a gate pulse</title>
+  <rect width="1024" height="1024" fill="#00563f"/>
+  <g transform="translate(512 512) scale(1.1) translate(-455 -512)" fill="none" stroke-width="42" stroke-linejoin="round" stroke-linecap="round">
+    <path stroke="#7df0c0" d="M160 600H235V424H345V600H462M462 350V674"/>
+    <path stroke="#fff" d="M552 345V405M552 482V542M552 619V679M552 385H720V205M552 639H720V819M720 639V512H640"/>
+    <path fill="#fff" stroke="#fff" stroke-width="16" d="M572 512L648 466V558Z"/>
+  </g>
+</svg>
