@@ -89,13 +89,13 @@
         <p class="tools">Design project, 2026. Closed-loop control in simulation.</p>
         <p>Designed and simulated speed control for an induction motor, starting from only the data on its nameplate.</p>
         <figure class="wide">
-          <img src="assets/foc-speed.png" width="1193" height="650" loading="lazy" alt="Simulated motor speed following its reference at 1447 rpm, then 750 rpm, with short oscillations when load is applied at 1 s and removed at 3 s">
-          <figcaption>Simulated speed. Rated load is applied at 1 s and removed at 3 s; the speed reference drops from 1447 to 750 rpm at 2 s.</figcaption>
+          <img src="assets/foc-speed.png" width="1133" height="895" loading="lazy" alt="Simulated speed, torque and torque current. Speed follows its reference up to 1440 rpm and down to 720 rpm, with small deviations when load is applied and removed">
+          <figcaption>Simulated speed, torque and torque current. Rated load is applied at 1 s and removed at 1.5 s; the speed reference drops from 1440 to 720 rpm at 2 s.</figcaption>
         </figure>
         <ul>
           <li><strong>Motor model:</strong> calculated the motor parameters from the nameplate and checked them in Simulink. Speed at rated load came within 1% of the nameplate value.</li>
           <li><strong>Control:</strong> designed PI current loops (modulus optimum) and a PI speed loop (symmetrical optimum), with space vector modulation.</li>
-          <li><strong>Result:</strong> when rated load is applied, speed dips by less than 100 rpm and the oscillation settles in about 0.2 s.</li>
+          <li><strong>Result:</strong> when rated load is applied at 1440 rpm, speed dips by 36 rpm and returns within 1% in 13 ms. Phase current peaks at 4.1 A.</li>
           <li><strong>Firmware:</strong> wrote open-loop space vector modulation in C for an STM32F103. Closing the current and speed loops on hardware is the next step.</li>
         </ul>
         <p class="tools">MATLAB/Simulink, C, STM32CubeIDE</p>
